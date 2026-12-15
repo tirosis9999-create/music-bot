@@ -1,0 +1,17 @@
+[package]
+name = "music-bot"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+poise = "0.6"
+serenity = { version = "0.12", default-features = false, features = ["default_no_backend", "rustls_backend", "voice"] }
+songbird = { version = "0.5", features = ["builtin-queue"] }
+symphonia = { version = "0.5.4", features = ["all"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
